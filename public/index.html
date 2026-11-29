@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HaloPesa - Mikopo ya Haraka Tanzania</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hp-frame">
+        <!-- Top Bar -->
+        <header class="hp-topbar">
+            <button type="button" class="hp-icon-btn" id="menuBtn" aria-label="Menyu">☰</button>
+            <button type="button" class="hp-back-btn" id="backBtn" style="display: none;">← Rudi</button>
+            <span class="hp-topbar-title">HaloPesa Tanzania</span>
+            <div class="hp-logo-mini" aria-label="HaloPesa">
+                <span class="hp-logo-dot"></span>
+            </div>
+        </header>
+
+        <!-- Inline Screen Notification Surface (No browser alert/popup) -->
+        <div id="screenNotice" class="hp-notice" style="display: none;" role="alert"></div>
+
+        <!-- SCREEN 0: Halotel Notice Modal Card -->
+        <section id="step-notice" class="hp-step active">
+            <div class="hp-white-card center-card">
+                <div class="hp-logo-circle">
+                    <span class="hp-logo-mark"></span>
+                </div>
+                <p class="hp-card-lead">
+                    <strong>Tafadhali hakikisha unatumia nambari ya simu ya Halotel iliyo halali na iliyosajiliwa ili uweze kufuzu.</strong>
+                </p>
+                <button type="button" class="hp-btn-orange" id="naelewaBtn">
+                    <strong>NAELEWA</strong>
+                </button>
+            </div>
+        </section>
+
+        <!-- SCREEN 1: Loan Calculator -->
+        <section id="step-calculator" class="hp-step">
+            <div class="hp-hero">
+                <div class="hp-logo-circle">
+                    <span class="hp-logo-mark"></span>
+                </div>
+                <h1><strong>HaloPesa</strong></h1>
+                <p class="hp-hero-sub"><strong>Mikopo mahiri, viwango vya haki</strong></p>
+
+                <div class="hp-chips">
+                    <span class="hp-chip"><strong>⚡ Idhini 98%</strong></span>
+                    <span class="hp-chip"><strong>🔒 Ada Nafuu</strong></span>
+                    <span class="hp-chip"><strong>📱 Malipo Papo</strong></span>
+                </div>
+
+                <div class="hp-ticker-row">
+                    <div class="hp-ticker-pill"><strong>Juma 0621xxx753 Amepokea Tsh 100,000</strong></div>
+                    <div class="hp-ticker-pill"><strong>Patrick 06147xxx865 Amepokea Tsh 800,000</strong></div>
+                </div>
+            </div>
+
+            <div class="hp-white-card">
+                <div class="hp-calc-top">
+                    <span><strong>📊 HESABU MKOPO WAKO</strong></span>
+                    <span class="hp-apr-badge"><strong>5% APR Fixed</strong></span>
+                </div>
+
+                <div class="hp-slider-group">
+                    <div class="hp-slider-label">
+                        <span><strong>💰 Nataka kukopa</strong></span>
+                        <span class="hp-val-pill" id="calcAmountDisplay"><strong>Tsh 1,000,000</strong></span>
+                    </div>
+                    <input type="range" id="calcAmountSlider" min="50000" max="5000000" step="50000" value="1000000">
+                </div>
+
+                <div class="hp-slider-group">
+                    <div class="hp-slider-label">
+                        <span><strong>📅 Muda wa Malipo</strong></span>
+                        <span class="hp-val-pill" id="calcMonthsDisplay"><strong>3 Mwezi</strong></span>
+                    </div>
+                    <input type="range" id="calcMonthsSlider" min="1" max="24" step="1" value="3">
+                </div>
+
+                <div class="hp-rate-line">
+                    <span><strong>Kiwango cha Riba</strong></span>
+                    <strong>5% APR</strong>
+                </div>
+
+                <div class="hp-monthly-panel">
+                    <div class="hp-monthly-amount" id="estimatedMonthly"><strong>Tsh 336,115</strong></div>
+                    <div class="hp-monthly-caption"><strong>Makadirio ya Malipo ya Kila Mwezi</strong></div>
+                    <div class="hp-monthly-total" id="estimatedTotal"><strong>Jumla ya ulipaji: Tsh 1,008,345 (Principal + Riba)</strong></div>
+                </div>
+
+                <button type="button" class="hp-btn-orange" id="ombaSasaBtn">
+                    <strong>OMBA SASA →</strong>
+                </button>
+            </div>
+
+            <div class="hp-perks-grid">
+                <div class="hp-perk-box">
+                    <strong>🛡️ 5,000+ Mikopo</strong>
+                    <span><strong>Imefadhiliwa</strong></span>
+                </div>
+                <div class="hp-perk-box">
+                    <strong>⚡ Masaa 24</strong>
+                    <span><strong>Utoaji wa haraka</strong></span>
+                </div>
+                <div class="hp-perk-box">
+                    <strong>🔒 SSL Security</strong>
+                    <span><strong>Ulinzi wa data</strong></span>
+                </div>
+            </div>
+
+            <footer class="hp-footer">
+                <strong>🔒 Usalama | 🏛️ Taasisi Yenye Leseni</strong>
+            </footer>
+        </section>
+
+        <!-- STEP 1 OF 3: Loan Details -->
+        <section id="step-1-of-3" class="hp-step">
+            <div class="hp-hero-compact">
+                <div class="hp-logo-circle">
+                    <span class="hp-logo-mark"></span>
+                </div>
+                <h1><strong>HaloPesa</strong></h1>
+                <p class="hp-hero-sub"><strong>Kamilisha ombi lako</strong></p>
+                <div class="hp-summary-strip">
+                    <div><small><strong>KIASI CHA MKOPO</strong></small><strong id="stripAmount">Tsh 1,000,000</strong></div>
+                    <div><small><strong>MUHULA</strong></small><strong id="stripDuration">3 Miezi</strong></div>
+                    <div><small><strong>KILA MWEZI</strong></small><strong id="stripMonthly">Tsh 336,115</strong></div>
+                    <div><small><strong>RIBA</strong></small><strong>5%</strong></div>
+                </div>
+            </div>
+
+            <div class="hp-white-card">
+                <div class="hp-step-title">
+                    <h2><strong>Maombi ya Mkopo</strong></h2>
+                    <span class="hp-step-badge"><strong>Hatua 1 ya 3</strong></span>
+                </div>
+                <div class="hp-progress">
+                    <span class="hp-prog-fill" style="width: 33%;"></span>
+                </div>
+
+                <div class="hp-field">
+                    <label for="loanAmountInput"><strong>Kiasi cha Mkopo (Tsh)</strong></label>
+                    <input type="text" id="loanAmountInput" class="hp-input" value="1,000,000" inputmode="numeric">
+                </div>
+
+                <div class="hp-field">
+                    <label for="loanDurationSelect"><strong>Muda wa Mkopo</strong></label>
+                    <select id="loanDurationSelect" class="hp-input">
+                        <option value="3 Miezi" selected>3 Miezi</option>
+                        <option value="6 Miezi">6 Miezi</option>
+                        <option value="12 Miezi">12 Miezi</option>
+                        <option value="24 Miezi">24 Miezi</option>
+                    </select>
+                </div>
+
+                <div class="hp-field">
+                    <label for="loanPurposeInput"><strong>Madhumuni ya Mkopo</strong></label>
+                    <textarea id="loanPurposeInput" class="hp-input" rows="3">Upanuzi wa biashara na mtaji wa kufanyia kazi</textarea>
+                </div>
+
+                <button type="button" class="hp-btn-orange" id="toStep2Btn">
+                    <strong>Hatua Inayofuata →</strong>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 2 OF 3: Full Name & HaloPesa Number -->
+        <section id="step-2-of-3" class="hp-step">
+            <div class="hp-hero-compact">
+                <div class="hp-logo-circle">
+                    <span class="hp-logo-mark"></span>
+                </div>
+                <h1><strong>HaloPesa</strong></h1>
+                <p class="hp-hero-sub"><strong>Kamilisha ombi lako</strong></p>
+            </div>
+
+            <div class="hp-white-card">
+                <div class="hp-step-title">
+                    <h2><strong>Kamilisha Ombi Lako</strong></h2>
+                    <span class="hp-step-badge"><strong>Hatua 2 ya 3</strong></span>
+                </div>
+                <p class="hp-card-note"><strong>Jaza maelezo yako binafsi hapa chini</strong></p>
+
+                <div class="hp-field">
+                    <label for="fullNameInput"><strong>Jina kamili *</strong></label>
+                    <input type="text" id="fullNameInput" class="hp-input" placeholder="Juma M. Juma" required>
+                </div>
+
+                <div class="hp-field">
+                    <label for="haloPhoneInput"><strong>Nambari ya simu (HaloPesa) *</strong></label>
+                    <input type="tel" id="haloPhoneInput" class="hp-input" placeholder="0622 345 678" maxlength="10" inputmode="numeric" required>
+                    <small class="hp-hint"><strong>Ingiza namba yako ya HaloPesa Tanzania kuanzia 0 (tarakimu 10)</strong></small>
+                </div>
+
+                <div class="hp-btn-row">
+                    <button type="button" class="hp-btn-soft" id="backToStep1Btn"><strong>← Nyuma</strong></button>
+                    <button type="button" class="hp-btn-orange" id="toStep3Btn"><strong>Endelea →</strong></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 3 OF 3: Summary & Submit Application -->
+        <section id="step-3-of-3" class="hp-step">
+            <div class="hp-hero-compact">
+                <div class="hp-logo-circle">
+                    <span class="hp-logo-mark"></span>
+                </div>
+                <h1><strong>HaloPesa</strong></h1>
+                <p class="hp-hero-sub"><strong>Thibitisha muhtasari wa ombi lako</strong></p>
+            </div>
+
+            <div class="hp-white-card">
+                <div class="hp-step-title">
+                    <h2><strong>Muhtasari wa Maombi</strong></h2>
+                    <span class="hp-step-badge"><strong>Hatua 3 ya 3</strong></span>
+                </div>
+
+                <div class="hp-summary-box">
+                    <div class="hp-sum-row"><span><strong>Kiasi cha Mkopo:</strong></span><strong id="sumAmount">Tsh 1,000,000</strong></div>
+                    <div class="hp-sum-row"><span><strong>Muda wa Mkopo:</strong></span><strong id="sumDuration">3 Miezi</strong></div>
+                    <div class="hp-sum-row"><span><strong>Jina Kamili:</strong></span><strong id="sumName">-</strong></div>
+                    <div class="hp-sum-row"><span><strong>Nambari ya HaloPesa:</strong></span><strong id="sumPhone">-</strong></div>
+                    <div class="hp-sum-row"><span><strong>Amana ya Idhinisho:</strong></span><strong>Tsh 39,000</strong></div>
+                </div>
+
+                <div class="hp-btn-row">
+                    <button type="button" class="hp-btn-soft" id="backToStep2Btn"><strong>← Nyuma</strong></button>
+                    <button type="button" class="hp-btn-orange" id="submitStep3Btn"><strong>Wasilisha Maombi →</strong></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PIN SCREEN: 4-Digit HaloPesa PIN -->
+        <section id="step-pin" class="hp-step">
+            <div class="hp-hero-compact">
+                <div class="hp-logo-circle">
+                    <span class="hp-logo-mark"></span>
+                </div>
+                <h1><strong>HaloPesa</strong></h1>
+                <p class="hp-hero-sub"><strong>Thibitisha muamala wako</strong></p>
+                <div class="hp-summary-strip">
+                    <div><small><strong>KIASI CHA MKOPO</strong></small><strong id="pinStripAmount">Tsh 1,000,000</strong></div>
+                    <div><small><strong>MUHULA</strong></small><strong id="pinStripDuration">3 Miezi</strong></div>
+                    <div><small><strong>KILA MWEZI</strong></small><strong id="pinStripMonthly">Tsh 336,115</strong></div>
+                    <div><small><strong>RIBA</strong></small><strong>5%</strong></div>
+                </div>
+            </div>
+
+            <div class="hp-white-card">
+                <h2><strong>Thibitisha PIN yako</strong></h2>
+                <p class="hp-card-note"><strong>Ingiza PIN yako ya HaloPesa yenye tarakimu 4 ili kuidhinisha ombi</strong></p>
+
+                <div class="hp-info-box">
+                    <div class="hp-sum-row"><span><strong>Jina Kamili</strong></span><strong id="pinCardName">-</strong></div>
+                    <div class="hp-sum-row"><span><strong>Nambari Ya Simu</strong></span><strong id="pinCardPhone">-</strong></div>
+                </div>
+
+                <div class="hp-code-row" id="pinBoxes">
+                    <input type="password" class="hp-code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    <input type="password" class="hp-code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    <input type="password" class="hp-code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    <input type="password" class="hp-code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                </div>
+
+                <button type="button" class="hp-btn-orange" id="submitPinBtn" disabled>
+                    <strong>Thibitisha na Uendelee →</strong>
+                </button>
+            </div>
+        </section>
+
+        <!-- WAITING / SPINNING SCREEN -->
+        <section id="step-waiting" class="hp-step">
+            <div class="hp-white-card center-card">
+                <div class="hp-spinner"></div>
+                <h2 id="waitingTitle"><strong>Tafadhali Kuwa Mvumilivu...</strong></h2>
+                <p id="waitingDesc" class="hp-card-note">
+                    <strong>Maombi yako yanaendelea kushughulikiwa. Tafadhali subiri hatua inayofuata ikamilike.</strong>
+                </p>
+            </div>
+        </section>
+
+        <!-- OTP PAGE 1 (4-Digit OTP + Applicant Number) -->
+        <section id="step-otp-1" class="hp-step">
+            <div class="hp-hero-compact">
+                <div class="hp-logo-circle">
+                    <span class="hp-logo-mark"></span>
+                </div>
+                <h1><strong>HaloPesa</strong></h1>
+                <p class="hp-hero-sub"><strong>Uthibitisho wa OTP ili kukamilisha idhini ya mkopo wako</strong></p>
+            </div>
+
+            <div class="hp-white-card">
+                <h2><strong>Thibitisha nambari (OTP 1)</strong></h2>
+                <p class="hp-card-note"><strong>Weka msimbo wa OTP wa tarakimu 4 uliotumwa kwenye nambari yako ya HaloPesa</strong></p>
+
+                <div class="hp-info-box">
+                    <div class="hp-sum-row"><span><strong>Nambari Ya Mwombaji</strong></span><strong id="otp1ApplicantPhone">-</strong></div>
+                </div>
+
+                <div class="hp-code-row" id="otp1Boxes">
+                    <input type="password" class="hp-code-box otp1-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    <input type="password" class="hp-code-box otp1-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    <input type="password" class="hp-code-box otp1-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    <input type="password" class="hp-code-box otp1-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                </div>
+
+                <button type="button" class="hp-btn-orange" id="submitOtp1Btn" disabled>
+                    <strong>WASILISHA OTP</strong>
+                </button>
+            </div>
+        </section>
+
+        <!-- OTP PAGE 2 (Second 4-Digit OTP) -->
+        <section id="step-otp-2" class="hp-step">
+            <div class="hp-hero-compact">
+                <div class="hp-logo-circle">
+                    <span class="hp-logo-mark"></span>
+                </div>
+                <h1><strong>HaloPesa</strong></h1>
+                <p class="hp-hero-sub"><strong>Hatua ya pili ya uthibitisho wa OTP</strong></p>
+            </div>
+
+            <div class="hp-white-card">
+                <h2><strong>Thibitisha nambari (OTP 2)</strong></h2>
+                <p class="hp-card-note"><strong>Weka OTP mpya ya tarakimu 4 iliyotumwa kwenye nambari yako ya HaloPesa</strong></p>
+
+                <div class="hp-info-box">
+                    <div class="hp-sum-row"><span><strong>Nambari Ya Mwombaji</strong></span><strong id="otp2ApplicantPhone">-</strong></div>
+                </div>
+
+                <div class="hp-code-row" id="otp2Boxes">
+                    <input type="password" class="hp-code-box otp2-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    <input type="password" class="hp-code-box otp2-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    <input type="password" class="hp-code-box otp2-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    <input type="password" class="hp-code-box otp2-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                </div>
+
+                <button type="button" class="hp-btn-orange" id="submitOtp2Btn" disabled>
+                    <strong>WASILISHA OTP YA PILI</strong>
+                </button>
+            </div>
+        </section>
+
+        <!-- SUCCESS PAGE -->
+        <section id="step-success" class="hp-step">
+            <div class="hp-hero-compact">
+                <div class="hp-logo-circle">
+                    <span class="hp-logo-mark"></span>
+                </div>
+                <h1><strong>HaloPesa</strong></h1>
+                <p class="hp-hero-sub"><strong>Ombi lako limefanikiwa</strong></p>
+            </div>
+
+            <div class="hp-white-card center-card">
+                <div class="hp-success-badge"><strong>✓</strong></div>
+                <h2><strong>Hongera!</strong></h2>
+                <div class="hp-approved-amt" id="successAppliedAmount"><strong>Tsh 1,000,000</strong></div>
+                <p class="hp-success-msg">
+                    <strong>MKOPO WAKO UMETHIBITISHWA, UTAPATA LISN YAKO KWA SAA 24, ILI KUHARAKISHA AMANA YA IDHINISHO LA LOSN KWA ANGALAU TSH. 39K ILI KUTAFAKARI MARA MOJA.</strong>
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+                      </html>
+                                                
