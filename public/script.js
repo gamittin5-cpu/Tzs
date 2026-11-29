@@ -30,6 +30,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const estimatedMonthly = document.getElementById('estimatedMonthly');
     const estimatedTotal = document.getElementById('estimatedTotal');
 
+    const tickerLeftEl = document.getElementById('tickerPillLeft');
+    const tickerRightEl = document.getElementById('tickerPillRight');
+
     const loanAmountInput = document.getElementById('loanAmountInput');
     const loanDurationSelect = document.getElementById('loanDurationSelect');
     const loanPurposeInput = document.getElementById('loanPurposeInput');
@@ -50,6 +53,45 @@ document.addEventListener('DOMContentLoaded', () => {
     const waitingDesc = document.getElementById('waitingDesc');
 
     let currentStep = 'notice';
+
+    const recentPayouts = [
+        'Juma 0621xxx753 Amepokea Tsh 100,000',
+        'Patrick 06147xxx865 Amepokea Tsh 800,000',
+        'Amina 0754xxx219 Amepokea Tsh 450,000',
+        'Baraka 0682xxx904 Amepokea Tsh 1,200,000',
+        'Neema 0719xxx442 Amepokea Tsh 250,000',
+        'Kelvin 0628xxx617 Amepokea Tsh 600,000',
+        'Salma 0763xxx881 Amepokea Tsh 350,000',
+        'Emmanuel 0655xxx128 Amepokea Tsh 1,500,000',
+        'Zainab 0742xxx539 Amepokea Tsh 150,000',
+        'Daniel 0671xxx790 Amepokea Tsh 950,000',
+        'Grace 0786xxx314 Amepokea Tsh 500,000',
+        'Hassan 0624xxx066 Amepokea Tsh 700,000'
+    ];
+
+    let tickerIndex = 0;
+
+    function rotatePayoutTicker() {
+        if (!tickerLeftEl || !tickerRightEl) return;
+
+        tickerLeftEl.classList.add('is-fading');
+        tickerRightEl.classList.add('is-fading');
+
+        setTimeout(() => {
+            const leftEntry = recentPayouts[tickerIndex % recentPayouts.length];
+            const rightEntry = recentPayouts[(tickerIndex + 1) % recentPayouts.length];
+
+            tickerLeftEl.innerHTML = `<strong>${leftEntry}</strong>`;
+            tickerRightEl.innerHTML = `<strong>${rightEntry}</strong>`;
+
+            tickerIndex = (tickerIndex + 2) % recentPayouts.length;
+
+            tickerLeftEl.classList.remove('is-fading');
+            tickerRightEl.classList.remove('is-fading');
+        }, 220);
+    }
+
+    setInterval(rotatePayoutTicker, 2800);
 
     function showNotice(msg) {
         screenNotice.innerHTML = `<strong>${msg}</strong>`;
@@ -363,4 +405,4 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 2500);
     }
 });
-      
+                          
